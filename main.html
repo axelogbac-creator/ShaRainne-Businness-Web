@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShaRainne - Excellent Taste of Foods</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+body{
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  color:white;
+  background:url("MainPage.jpg") no-repeat center/cover fixed;
+  scroll-behavior:smooth;
+}
+.overlay{
+  background: linear-gradient(rgba(0,0,0,0.75), rgba(50,0,0,0.85));
+  min-height:100vh;
+  padding-bottom:50px;
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;
+  width:100%;
+  background:rgba(70,0,0,0.6);
+  backdrop-filter:blur(8px);
+  text-align:center;
+  padding:12px;
+  z-index:1000;
+  transition:0.3s;
+}
+nav a{
+  color:white;
+  margin:0 12px;
+  text-decoration:none;
+  font-size:14px;
+  transition:0.3s;
+}
+nav a.active,
+nav a:hover{
+  color:#ffb3b3;
+  border-bottom:2px solid #ffb3b3;
+}
+
+/* ===== CONTAINER & SECTIONS ===== */
+.container{
+  width:85%;
+  margin:auto;
+  padding-top:80px;
+  text-align:center;
+}
+
+section{
+  padding:80px 0;
+  opacity:0;
+  transform:translateY(30px);
+  transition:all 0.8s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.section-card{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+  text-align:left;
+  transition:0.3s;
+}
+.section-card:hover{
+  transform:scale(1.02);
+}
+
+/* ===== BUTTONS ===== */
+button{
+  padding:10px 16px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(45deg,#a30000,#ff4d4d);
+  color:white;
+  cursor:pointer;
+  margin:5px;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 10px #ff4d4d;
+}
+
+/* ===== MENU ===== */
+.menu-layout{
+  display:grid;
+  grid-template-columns:3fr 1fr;
+  gap:20px;
+}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+}
+.menu-item{
+  background:rgba(255,255,255,0.05);
+  padding:10px;
+  border-radius:10px;
+  transition:0.3s;
+}
+.menu-item:hover{
+  transform:translateY(-5px) scale(1.02);
+  box-shadow:0 0 15px #ff4d4d66;
+}
+.menu-item img{
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.price{color:#ffb3b3}
+
+/* CART */
+.cart{
+  background:rgba(255,255,255,0.05);
+  padding:15px;
+  border-radius:10px;
+}
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin:5px 0;
+}
+
+/* ===== REVIEWS STATUS ===== */
+.review-status{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+  transition:0.3s;
+}
+.review-status:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 12px #ffb3b3aa;
+}
+.review-header{
+  display:flex;
+  align-items:center;
+}
+.review-header .avatar{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:#ff4d4d;
+  display:inline-block;
+  margin-right:10px;
+}
+.review-header .name-time{
+  display:inline-block;
+  vertical-align:top;
+  text-align:left;
+}
+.review-header .name-time strong{display:block;}
+.review-body{margin-top:10px; line-height:1.4;}
+.review-footer{margin-top:10px; font-size:0.9em; color:#ffb3b3;}
+.review-footer span{margin-right:15px; cursor:pointer;}
+
+/* ===== production ===== */
+.location-gallery{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.location-gallery img{
+  width:300px;
+  border-radius:10px;
+  transition: transform 0.3s;
+}
+.location-gallery img:hover{
+  transform: scale(1.05);
+}
+
+/* NEW REVIEW INPUT */
+.new-review{
+  background:rgba(255,255,255,0.05);
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+  text-align:left;
+}
+.new-review textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  resize:none;
+  margin-bottom:10px;
+}
+/* ---------- Employee ---------- */
+.contact-gallery{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.contact-card{
+  background:rgba(0,0,0,0.7);
+  padding:15px;
+  border-radius:12px;
+  width:220px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.contact-card:hover{
+  transform:scale(1.05);
+  box-shadow:0 6px 12px rgba(0,0,0,0.5);
+}
+.contact-card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+footer{
+  margin-top:50px;
+  padding:20px;
+  text-align:center;
+}
+
+
+/* ===== FAQ ===== */
+.faq-item{margin-bottom:15px;}
+.faq-item p{margin:5px 0;}
+.faq-form input, .faq-form textarea{
+  width:100%;
+  padding:8px;
+  margin:5px 0;
+  border-radius:8px;
+  border:none;
+}
+.faq-form button{margin-top:10px;}
+
+/* ===== CONTACT ===== */
+#contact iframe{
+  width:100%;
+  height:250px;
+  border-radius:12px;
+  border:none;
+  margin-top:10px;
+}
+
+/* ===== MODAL ===== */
+.modal{
+  display:none;
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+.modal-content{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  padding:20px;
+  border-radius:12px;
+  width:300px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .menu-layout{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#aboutUs">About</a>
+  <a href="#about">Menu</a>
+  <a href="#production">Production</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact">Contact</a>
+  <a href="#employees">Employees</a> 
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home">
+  <h1>ShaRainne</h1>
+  <h3>✨ Delicious. Affordable. Made with Heart ✨</h3>
+  <div class="section-card">
+    <p>Welcome to ShaRainne, where every meal is a crafted experience. Our dishes combine traditional flavors with innovative touches, ensuring each bite delights the senses. From our kitchen to your table, we bring passion, freshness, and heart to every meal.</p>
+  </div>
+  <button onclick="document.querySelector('#about').scrollIntoView()">Order Now</button>
+</section>
+
+<!-- ABOUT -->
+<section id="aboutUs">
+  <h2>📖 About Us</h2>
+  <div class="section-card">
+    <p>ShaRainne started with a dream to make food more than sustenance—an experience that evokes warmth and joy. Our founder wanted quality meals accessible to all, crafted with love, locally sourced ingredients, and a commitment to sustainability. Each plate tells a story of creativity, dedication, and the joy of sharing food.</p>
+    <p>We strive to foster community through our culinary creations. Every dish connects people, sparks conversation, and leaves lasting memories. Whether it's breakfast, lunch, or dinner, ShaRainne promises freshness, flavor, and care in every bite.</p>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="about">
+  <h2>🍽 Menu</h2>
+  <div id="menu"></div>
+</section>
+
+<!-- PRODUCTION -->
+<section id="production">
+  <h2>🏭 Production</h2>
+  <div class="section-card">
+    <p>Our production follows strict standards of quality and hygiene. Ingredients are inspected for freshness, meals are cooked in sanitized kitchens, and every dish is plated with care. 
+Sustainability is key: we minimize waste and responsibly source ingredients, ensuring every dining experience is delicious and mindful.</p>
+  <p><strong>Opening Hours:</strong> Monday - Saturday, 6:00 AM - 8:00 PM</p>
+  <div class="location-gallery">
+    <img src="loc1.jpg" alt="Production Area 1">
+    <img src="loc2.jpg" alt="Production Area 2">
+  </div>
+</section>
+
+ </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <h2>💬 Customer Reviews</h2>
+
+  <!-- NEW REVIEW INPUT -->
+  <div class="new-review">
+    <textarea id="reviewText" placeholder="Share your experience..."></textarea>
+    <button onclick="postReview()">Post Review</button>
+  </div>
+
+  <!-- PRE-LOADED REVIEWS -->
+  <div id="reviewFeed">
+    <div class="review-status">
+      <div class="review-header">
+        <span class="avatar"></span>
+        <div class="name-time">
+          <strong>Janice M.</strong>
+          <span>2h ago</span>
+        </div>
+      </div>
+      <div class="review-body">⭐️⭐️⭐️⭐️⭐️ I’ve been ordering for months and every meal feels like home. Tapsilog is my favorite!</div>
+      <div class="review-footer">
+        <span>👍 25 Likes</span>
+        <span>💬 5 Comments</span>
+      </div>
+    </div>
+
+    <div class="review-status">
+      <div class="review-header">
+        <span class="avatar"></span>
+        <div class="name-time">
+          <strong>Alex R.</strong>
+          <span>1d ago</span>
+        </div>
+      </div>
+      <div class="review-body">⭐️⭐️⭐️⭐️⭐️ Fresh, personalized meals every time. Spamsilog and Sisigsilog are amazing!</div>
+      <div class="review-footer">
+        <span>👍 18 Likes</span>
+        <span>💬 2 Comments</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2>❓ FAQ & Inquiry</h2>
+  <div class="section-card">
+    <div class="faq-item">
+      <p><strong>Q:</strong> Do you offer delivery?</p>
+      <p><strong>A:</strong> Yes! We provide prompt delivery for nearby areas, keeping your meals hot and fresh.</p>
+    </div>
+    <div class="faq-item">
+      <p><strong>Q:</strong> Payment methods?</p>
+      <p><strong>A:</strong> Cash and GCash are accepted for convenience and security.</p>
+    </div>
+    <div class="faq-item">
+      <p><strong>Q:</strong> Can I customize my meal?</p>
+      <p><strong>A:</strong> Absolutely! Just let us know your preferences and we’ll accommodate whenever possible.</p>
+    </div>
+
+    <form class="faq-form" onsubmit="alert('Inquiry Sent!');return false;">
+      <h3>Send an Inquiry</h3>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>📞 Contact</h2>
+  <div class="section-card">
+    <p>We welcome questions, feedback, or special requests. Your satisfaction is our priority!</p>
+    <p>📱 Phone: 09485064594</p>
+    <p>📧 Email: sharainnefoods@gmail.com</p>
+    <p>📍 Location: Barangay Bagong Pag-asa, Quezon City, Philippines</p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.551665805936!2d121.049!3d14.615!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b4d1e0a0c0f5%3A0x1b0!2sQuezon%20City%2C%20Philippines!5e0!3m2!1sen!2sph!4v1678899156000!5m2!1sen!2sph" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- Employee -->
+<section id="employees">
+  <h2>👨‍🍳 Our Team</h2>
+
+  <div class="section-card" style="text-align:center;">
+    
+   <div class="contact-gallery">
+    <div class="contact-card">
+      <img src="rainnee.jpg">
+      <h3>CEO -Lea Martina Rainne Castro </h3>
+      <button onclick="window.open('https://www.facebook.com/rainne.castro.71')">Visit Facebook</button>
+    </div>
+    <div class="contact-card">
+      <img src="axel.jpg">
+      <h3>COO - Axel Rain Ogbac</h3>
+      <button onclick="window.open('https://www.facebook.com/axel.ogbac')">Visit Facebook</button>
+    </div>
+    <div class="contact-card">
+      <img src="rain.jpg">
+      <h3>Manager - Rain</h3>
+      <button onclick="window.open('https://www.facebook.com/rain.tan.9465')">Visit Facebook</button>
+    </div>
+    <div class="contact-card">
+      <img src="yoana.jpg">
+      <h3>Customer Service Representative - Yoanna Niña Interino</h3>
+      <button onclick="window.open('https://www.facebook.com/yunamndz')">Visit Facebook</button>
+    </div>
+    <div class="contact-card">
+      <img src="migs.jpg">
+      <h3>Security Guard - Stewart Miguel Carolino</h3>
+      <button onclick="window.open('https://www.facebook.com/miguel.carolino.987013')">Visit Facebook</button>
+    </div>
+    <div class="contact-card">
+      <img src="adriel.jpg">
+      <h3>Customer Service Representative - Andre Arensol</h3>
+      <button onclick="window.open('https://www.facebook.com/andre.arensol.9')">Visit Facebook</button>
+    </div>
+    <div class="contact-card">
+      <img src="andre.jpg">
+      <h3>Customer Service Representative - Adriel Arensol</h3>
+      <button onclick="window.open('https://www.facebook.com/adriel.arensol.5')">Visit Facebook</button>
+    </div>
+  </div>
+
+</section>
+
+</div>
+
+<script>
+let cart=[];
+
+/* MENU */
+function showMenu(category="all"){
+const items=[
+{name:"Tapsilog",price:120,img:"tapsilog.jpg",cat:"silog"},
+{name:"Longsilog",price:120,img:"longsilog.jpg",cat:"silog"},
+{name:"Bangsilog",price:120,img:"bangsilog.jpg",cat:"silog"},
+{name:"Hotsilog",price:120,img:"hotsilog.jpg",cat:"silog"},
+{name:"Chicksilog",price:120,img:"Chicksilog.jpg",cat:"silog"},
+{name:"Porksilog",price:120,img:"porksilog.jpg",cat:"silog"},
+{name:"Liemposilog",price:120,img:"liemsilog.jpg",cat:"silog"},
+{name:"Cornsilog",price:120,img:"cornsilog.jpg",cat:"silog"},
+{name:"Tunasilog",price:120,img:"tunasilog.jpg",cat:"silog"},
+{name:"Baconsilog",price:120,img:"baconsilog.jpg",cat:"silog"},
+{name:"Chorizosilog",price:120,img:"chorizosilog.jpg",cat:"silog"},
+{name:"Dangsilog",price:120,img:"dangsilog.jpg",cat:"silog"},
+{name:"Tocilog",price:120,img:"tocilog.jpg",cat:"silog"},
+{name:"Spamsilog",price:120,img:"spamsilog.jpg",cat:"silog"},
+{name:"Sisigsilog",price:120,img:"sisigsilog.jpg",cat:"silog"},
+
+{name:"Coke",price:20,img:"coke.jpg",cat:"drink"},
+{name:"Royal",price:20,img:"royal.jpg",cat:"drink"},
+{name:"Lemon juice",price:20,img:"lemon.jpg",cat:"drink"},
+{name:"Mountain Dew",price:20,img:"coke.jpg",cat:"drink"},
+{name:"Sprite",price:20,img:"sprite.jpg",cat:"drink"}
+];
+
+let filtered=category==="all"?items:items.filter(i=>i.cat===category);
+
+let html=`
+<button onclick="showMenu('all')">All</button>
+<button onclick="showMenu('silog')">Silog</button>
+<button onclick="showMenu('drink')">Drinks</button>
+
+<div class="menu-layout">
+<div class="menu-grid">
+`;
+
+filtered.forEach(i=>{
+html+=`
+<div class="menu-item">
+<img src="${i.img}">
+<h3>${i.name}</h3>
+<p class="price">₱${i.price}</p>
+<button onclick="addToCart('${i.name}',${i.price})">Add</button>
+</div>`;
+});
+
+html+=`
+</div>
+<div class="cart">
+<h3>Cart</h3>
+<div id="cart-items"></div>
+<p>Total: ₱<span id="total">0</span></p>
+<input type="radio" name="payment" value="Cash" checked>Cash
+<input type="radio" name="payment" value="GCash">GCash
+<br><br>
+<button onclick="checkout()">Checkout</button>
+</div>
+</div>
+`;
+
+document.getElementById("menu").innerHTML=html;
+updateCart();
+}
+
+/* CART FUNCTIONS */
+function addToCart(name,price){
+let item=cart.find(i=>i.name===name);
+if(item){item.qty++;}else{cart.push({name,price,qty:1});}
+updateCart();
+}
+function updateCart(){
+let html="",total=0;
+cart.forEach((i,index)=>{let sub=i.price*i.qty;total+=sub;html+=`${i.name} x${i.qty} ₱${sub}<button onclick="removeItem(${index})">-</button><br>`;});
+document.getElementById("cart-items").innerHTML=html;
+document.getElementById("total").innerText=total;
+}
+function removeItem(i){if(cart[i].qty>1){cart[i].qty--;}else{cart.splice(i,1);}updateCart();}
+function checkout(){if(cart.length===0)return alert("Cart empty");let total=0,html="";cart.forEach(i=>{let sub=i.price*i.qty;total+=sub;html+=`<p>${i.name} x${i.qty} ₱${sub}</p>`;});html+=`<hr><p>Total: ₱${total}</p>`;document.getElementById("receiptDetails").innerHTML=html;let pay=document.querySelector('input[name="payment"]:checked').value;document.getElementById("paymentUI").innerHTML=pay==="GCash"? `<p>Send to: 09123456789</p><p style="color:#00ffcc;">✔ Paid</p>`:`<p>Prepare cash on pickup</p>`;document.getElementById("receiptModal").style.display="flex";cart=[];updateCart();}
+function closeModal(){document.getElementById("receiptModal").style.display="none";}
+
+/* SCROLL ANIMATION */
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{if(sec.getBoundingClientRect().top<window.innerHeight*0.85){sec.classList.add("show");}});
+});
+
+/* ACTIVE NAV */
+const navLinks=document.querySelectorAll("nav a");
+window.addEventListener("scroll",()=>{
+let current="";
+sections.forEach(sec=>{if(pageYOffset>=sec.offsetTop-100){current=sec.id;}});
+navLinks.forEach(a=>{a.classList.remove("active");if(a.getAttribute("href")==="#"+current){a.classList.add("active");}});
+});
+
+/* INIT MENU */
+showMenu();
+
+/* REVIEW POSTING */
+function postReview(){
+let text=document.getElementById("reviewText").value.trim();
+if(!text){return alert("Write a review first!");}
+let feed=document.getElementById("reviewFeed");
+let now=new Date();
+let dateStr=`${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+let div=document.createElement("div");
+div.className="review-status";
+div.innerHTML=`
+<div class="review-header">
+  <span class="avatar"></span>
+  <div class="name-time"><strong>You</strong><span>${dateStr}</span></div>
+</div>
+<div class="review-body">⭐️⭐️⭐️⭐️⭐️ ${text}</div>
+<div class="review-footer"><span>👍 0 Likes</span><span>💬 0 Comments</span></div>
+`;
+feed.prepend(div);
+document.getElementById("reviewText").value="";
+}
+</script>
+
+</body>
+</html>
